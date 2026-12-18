@@ -61,7 +61,7 @@ button:focus-visible{outline:3px solid currentColor;outline-offset:2px}
 .end{position:absolute;left:0;right:0;bottom:0;padding:0 22px calc(var(--sb) + 20px);display:flex;flex-direction:column;gap:8px;opacity:0;transform:translateY(12px);transition:opacity .35s,transform .35s;pointer-events:none;z-index:20}
 .end.on{opacity:1;transform:none;pointer-events:auto}
 .end .src{font:600 13px/1.3 var(--sans);opacity:.88}
-.end .score{font:800 15px/1.3 var(--sans);font-variant-numeric:tabular-nums}
+.end .score{font:900 34px/1 var(--sans);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
 .end .note{font:600 14px/1.4 var(--sans);border-left:3px solid var(--ac);padding:2px 0 2px 9px;margin-bottom:4px}
 .end .btns{display:flex;gap:8px}
 .end .btns .nextb{margin-left:auto}
@@ -97,7 +97,10 @@ button:focus-visible{outline:3px solid currentColor;outline-offset:2px}
 .kinds span{flex:1;font:500 14px/1.45 var(--sans);color:var(--ink-soft)}
 .kinds em{flex:none;font:700 13px/1 var(--sans);font-style:normal;font-variant-numeric:tabular-nums;color:var(--line)}
 .cv .stat{font:600 13px/1.4 var(--sans);font-variant-numeric:tabular-nums;background:var(--paper);align-self:flex-start}
-.cv .go{display:flex;gap:8px;align-items:center}
+.cv .go{display:flex;gap:8px;align-items:center;margin-top:auto}
+.btn.big{font-size:20px;padding:17px 26px}
+.dots{display:flex;flex-wrap:wrap;gap:6px;margin-top:22px;max-width:330px}
+.dots i{width:16px;height:16px;border:2px solid;background:transparent}
 .cv .go .tip{margin-left:auto;font:500 13px/1.3 var(--sans);color:var(--ink-soft);background:var(--paper)}
 /* 박자 타기 */
 .beat{position:absolute;inset:0}
@@ -206,6 +209,34 @@ button:focus-visible{outline:3px solid currentColor;outline-offset:2px}
 .fx-beg .c{animation:beg .6s ease-out both}
 @keyframes beg{0%{transform:translateY(-30%) scale(1.15);opacity:0}60%{transform:translateY(12%) scale(.95);opacity:1}100%{transform:translateY(6%) rotate(var(--r,2deg))}}
 .fx-plain .c{animation:fade .25s ease both}
+/* 마음: 말 속의 마음을 골라 글자에 입힌다 */
+.ht{position:absolute;inset:0;display:grid;grid-template-rows:calc(var(--st) + 60px) minmax(0,1fr) auto calc(var(--sb) + 104px);padding:0 7%;transition:background .6s}
+.ht .who{margin-bottom:12px}
+.hline{display:flex;flex-direction:column;justify-content:center;min-height:0}
+.hl{line-height:1.3}
+.hl .c{display:inline-block;white-space:pre;transition:color .5s,opacity .5s,transform .5s}
+.hl.on .c{animation-delay:calc(var(--i) * 40ms)}
+.m-tremble .c{animation:tremble 2.6s ease-in-out infinite;opacity:.86}
+@keyframes tremble{0%,100%{transform:none}8%{transform:translate(.02em,.015em)}12%{transform:translate(-.02em,0)}16%{transform:none}60%{transform:translateY(.05em)}}
+.m-tremble .c:nth-child(5n+2){animation-name:tear}
+@keyframes tear{0%,40%{transform:none}70%{transform:translateY(.22em);opacity:.5}100%{transform:none}}
+.m-light .c{animation:lift 3s ease-in-out infinite}
+@keyframes lift{0%,100%{transform:none}50%{transform:translateY(-.14em) rotate(-2deg)}}
+.m-hot .c{color:var(--ac);animation:hot .22s linear infinite}
+@keyframes hot{0%,100%{transform:none}33%{transform:translate(.03em,-.02em)}66%{transform:translate(-.03em,.02em)}}
+.m-flat .c{opacity:.55;transform:translateY(.1em) scaleY(.92);animation:none}
+.m-warm .c{animation:warm 2.2s ease-in-out infinite;text-shadow:0 0 .35em var(--ac)}
+@keyframes warm{0%,100%{transform:none}50%{transform:scale(1.08)}}
+.m-proud .c{animation:proud .5s cubic-bezier(.2,1.6,.4,1) both;font-weight:900}
+@keyframes proud{from{transform:scaleY(.4) translateY(.3em)}to{transform:none}}
+.m-tease .c{animation:tease .9s ease-in-out infinite}
+.m-tease .c:nth-child(even){animation-delay:-.45s}
+@keyframes tease{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-.12em) rotate(4deg)}}
+.feels{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding-bottom:10px}
+.feel{position:relative;font:800 20px/1.15 var(--sans);padding:16px 6px;border:2px solid currentColor;background:transparent;border-radius:0}
+.feel.cur{background:var(--fg);color:var(--bg)}
+.feel .mk{position:absolute;top:4px;right:7px;font-size:14px}
+@media (prefers-reduced-motion:reduce){.ht .c{animation:none!important}}
 /* 겹판: 목차, 모은 카드 */
 .ov{position:fixed;inset:0;z-index:50;background:var(--ink);color:var(--paper);overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;padding:calc(var(--st) + 10px) 18px calc(var(--sb) + 30px)}
 .ov[hidden]{display:none}
@@ -219,8 +250,8 @@ button:focus-visible{outline:3px solid currentColor;outline-offset:2px}
 .trow .sw{width:44px;height:44px;display:grid;place-items:center;font:800 15px/1 var(--sans);font-variant-numeric:tabular-nums}
 .trow .tt{font:700 17px/1.3 var(--serif);min-width:0}
 .trow .tt small{display:block;font:500 13px/1.4 var(--sans);opacity:.7}
-.trow .st{font:700 12px/1 var(--sans);padding:5px 7px;border:1px solid currentColor;opacity:.6;white-space:nowrap}
-.trow.done .st{background:var(--paper);color:var(--ink);border-color:var(--paper);opacity:1}
+.trow .st{font:900 18px/1 var(--sans);width:24px;text-align:center}
+.trow.done .st{color:var(--line)}
 .trow.cur .tt{text-decoration:underline;text-decoration-color:var(--line);text-decoration-thickness:3px;text-underline-offset:5px}
 .card{background:var(--bg);color:var(--fg);padding:26px 22px 16px;margin:0 0 16px;font-family:var(--ff);font-weight:var(--fw)}
 .card p{margin:0 0 18px;font-size:24px;line-height:1.35;white-space:pre-line;word-break:keep-all}
@@ -239,7 +270,7 @@ button:focus-visible{outline:3px solid currentColor;outline-offset:2px}
 .sheet input{flex:1;min-width:0;font:700 20px/1.2 var(--sans);padding:10px 12px;border:2px solid var(--paper);background:#000;color:#fff;border-radius:0;-webkit-user-select:text;user-select:text;touch-action:auto}
 .sheet .btn{flex:none;--fg:var(--paper);--bg:var(--ink)}
 @media (prefers-reduced-motion:reduce){.shake,.nudge{animation:none}.chip{animation:none}.peek{animation:none}.vin .w.on>i,.vin .w.on.hit>i{animation-duration:.08s}}
-@media (min-width:700px){.verse{left:16%;right:16%}.nx,.rp{padding:0 calc(50% - 300px)}.orig-box{left:calc(50% - 300px);right:calc(50% - 300px)}.end{padding-left:calc(50% - 300px);padding-right:calc(50% - 300px)}.hint{right:170px}}
+@media (min-width:700px){.verse{left:16%;right:16%}.nx,.rp,.ht{padding:0 calc(50% - 300px)}.orig-box{left:calc(50% - 300px);right:calc(50% - 300px)}.end{padding-left:calc(50% - 300px);padding-right:calc(50% - 300px)}.hint{right:170px}}
 </style>
 </head>
 <body>
@@ -251,7 +282,7 @@ button:focus-visible{outline:3px solid currentColor;outline-offset:2px}
   <button id="bBox" aria-label="모은 카드"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="7" y="3" width="13" height="16"/><path d="M4 7v14h12"/></svg><span class="n" id="nBox"></span></button>
 </div>
 <div class="ov" id="toc" hidden><div class="ovin"><header><h2>목차<small id="tocN"></small></h2><button class="x" data-close aria-label="닫기"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4"><path d="M4 4l16 16M20 4L4 20"/></svg></button></header><div id="tocList"></div></div></div>
-<div class="ov" id="box" hidden><div class="ovin"><header><h2>모은 카드<small id="boxN"></small></h2><button class="x" data-close aria-label="닫기"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4"><path d="M4 4l16 16M20 4L4 20"/></svg></button></header><div id="boxList"></div></div></div>
+<div class="ov" id="box" hidden><div class="ovin"><header><h2>카드<small id="boxN"></small></h2><button class="x" data-close aria-label="닫기"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4"><path d="M4 4l16 16M20 4L4 20"/></svg></button></header><div id="boxList"></div></div></div>
 <div class="sheet" id="sheet" hidden><input id="inp" maxlength="10" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" aria-label="내가 쓰기"><button class="btn fill" id="inpOk">넣기</button></div>
 <script>
 /* ── 판 자료 ── 자료만 보태면 판이 늘어난다. 맨 앞의 cover 는 표지다.
@@ -264,7 +295,7 @@ button:focus-visible{outline:3px solid currentColor;outline-offset:2px}
 const PANS = [
   { id: 'cover', kind: 'cover', title: '표지', font: 'serif', fw: 500, bg: '#EDEFEA', fg: '#15181A', ac: '#D8412F' },
   {
-    id: 'jindallae', note: '민요조 3음보 · 반어로 드러낸 이별의 정한', kind: 'beat', title: '진달래꽃', author: '김소월',
+    id: 'jindallae', kind: 'beat', title: '진달래꽃', author: '김소월',
     src: 'ask/works.js jindallae j1, j3', font: 'serif', fw: 500,
     bg: '#A50E46', fg: '#FFE4EE', ac: '#2A0212',
     pages: [
@@ -273,7 +304,7 @@ const PANS = [
     ],
   },
   {
-    id: 'unsu', note: '궂은 날씨가 비극을 미리 알리는 복선이 된다', kind: 'next', title: '운수 좋은 날', author: '현진건',
+    id: 'unsu', kind: 'next', title: '운수 좋은 날', author: '현진건',
     src: 'ask/works.js unsu u01', font: 'serif', fw: 600,
     bg: '#8D98A1', fg: '#0D1317', ac: '#FFFFFF', rain: '#D9DFE3', scene: 'rain',
     lead: '새침하게 흐린 품이 눈이 올 듯하더니 눈은 아니 오고 얼다가 만 비가',
@@ -284,7 +315,7 @@ const PANS = [
     ],
   },
   {
-    id: 'dongbaek', note: '1인칭 주인공 시점 · 눈치 없는 ‘나’가 웃음을 만든다', kind: 'reply', title: '동백꽃', author: '김유정',
+    id: 'dongbaek', kind: 'reply', title: '동백꽃', author: '김유정',
     src: 'ask/works.js dongbaek d03', font: 'sans', fw: 900,
     bg: '#F3C00C', fg: '#1A1305', ac: '#D3241B',
     npc: '점순이', me: '나', tones: ['능청', '버럭', '시치미'], voice: 760,
@@ -319,7 +350,25 @@ const PANS = [
     ],
   },
   {
-    id: 'byeolhe', note: '‘별 하나에’를 되풀이하는 반복과 열거 · 그리움', kind: 'beat', title: '별 헤는 밤', author: '윤동주',
+    id: 'jindallae2', kind: 'heart', title: '진달래꽃', author: '김소월', who: '나',
+    src: '대조 필요', font: 'serif', fw: 600, bg: '#5E0A2A', fg: '#FFE4EE', ac: '#FF8FB4',
+    said: '죽어도 아니 눈물 흘리우리다', real: 0,
+    feels: [['참는 슬픔', 'tremble'], ['홀가분', 'light'], ['원망', 'hot'], ['무덤덤', 'flat']],
+  },
+  {
+    id: 'moran', kind: 'next', title: '모란이 피기까지는', author: '김영랑',
+    src: '대조 필요', font: 'serif', fw: 600, bg: '#7A1F3D', fg: '#FFF1F4', ac: '#FFD66B', scene: 'stars',
+    lead: '나는 아직 기둘리고 있을 테요 찬란한', tail: '의 봄을', orig: '슬픔', cmpFrom: '기둘리고',
+    opts: [{ w: '슬픔', mode: 'sway' }, { w: '기쁨', mode: 'tickle' }, { w: '햇살', mode: 'brush' }, { w: '이별', mode: 'fly' }],
+  },
+  {
+    id: 'dongbaek2', kind: 'heart', title: '동백꽃', author: '김유정', who: '점순이',
+    src: 'ask/works.js dongbaek d03', font: 'sans', fw: 900, bg: '#C9300F', fg: '#FFF3D6', ac: '#F3C00C',
+    said: '느 집엔 이거 없지?', real: 0,
+    feels: [['좋아함', 'warm'], ['자랑', 'proud'], ['놀림', 'tease'], ['불쌍함', 'flat']],
+  },
+  {
+    id: 'byeolhe', kind: 'beat', title: '별 헤는 밤', author: '윤동주',
     src: '대조 필요', font: 'serif', fw: 500,
     bg: '#1B1230', fg: '#F1E9FF', ac: '#FFD23F',
     pages: [
@@ -328,7 +377,7 @@ const PANS = [
     ],
   },
   {
-    id: 'memil', note: '직유 ‘소금을 뿌린 듯이’ · 달밤의 시각적 심상', kind: 'next', title: '메밀꽃 필 무렵', author: '이효석',
+    id: 'memil', kind: 'next', title: '메밀꽃 필 무렵', author: '이효석',
     src: '대조 필요', font: 'serif', fw: 500,
     bg: '#16263A', fg: '#EEF2F6', ac: '#FFE9A8', rain: '#FFFFFF', scene: 'rain',
     lead: '산허리는 온통 메밀밭이어서 피기 시작한 꽃이',
@@ -339,7 +388,7 @@ const PANS = [
     ],
   },
   {
-    id: 'changnae', note: '사설시조 · 가슴의 답답함을 창 내기로 해학적으로 푼다', kind: 'beat', title: '창 내고자 창을 내고자', author: '작자 미상',
+    id: 'changnae', kind: 'beat', title: '창 내고자 창을 내고자', author: '작자 미상',
     src: 'data/literature-2.js changnae lines', font: 'brush', fw: 400,
     bg: '#0B0B0B', fg: '#FFE300', ac: '#5CC6FF', sky: '#5CC6FF', skyFg: '#0B0B0B',
     pages: [
@@ -350,7 +399,7 @@ const PANS = [
     ],
   },
   {
-    id: 'seosi', note: '‘바람’은 시련, ‘별’은 지켜 갈 이상', kind: 'next', title: '서시', author: '윤동주',
+    id: 'seosi', kind: 'next', title: '서시', author: '윤동주',
     src: 'ask/works.js seosi s5', font: 'serif', fw: 700,
     bg: '#1430B0', fg: '#FFFFFF', ac: '#FFE45C', scene: 'stars',
     lead: '오늘 밤에도 별이 바람에', tail: '.', orig: '스치운다',
@@ -360,7 +409,7 @@ const PANS = [
     ],
   },
   {
-    id: 'bombom', note: '1인칭 주인공 시점 · 데릴사위와 장인의 다툼이 빚는 해학', kind: 'reply', title: '봄봄', author: '김유정',
+    id: 'bombom', kind: 'reply', title: '봄봄', author: '김유정',
     src: 'ask/works.js bombom bo01, bo12', font: 'sans', fw: 900,
     bg: '#17853D', fg: '#FFFFFF', ac: '#FFE14A',
     npc: '장인님', me: '나', tones: ['능청', '버럭', '애원'], voice: 300,
@@ -394,7 +443,7 @@ const PANS = [
     ],
   },
   {
-    id: 'nalgae', note: '심리 소설 · 잃어버린 나를 되찾으려는 비상의 소망', kind: 'beat', title: '날개', author: '이상',
+    id: 'nalgae', kind: 'beat', title: '날개', author: '이상',
     src: '대조 필요', font: 'sans', fw: 800,
     bg: '#ECEEF0', fg: '#0E0E10', ac: '#E0301E',
     pages: [
@@ -404,7 +453,7 @@ const PANS = [
     ],
   },
   {
-    id: 'doldam', note: '순수시 · 울림소리로 빚은 말의 음악성', kind: 'next', title: '돌담에 속삭이는 햇발', author: '김영랑',
+    id: 'doldam', kind: 'next', title: '돌담에 속삭이는 햇발', author: '김영랑',
     src: '대조 필요', font: 'serif', fw: 700,
     bg: '#6FA83A', fg: '#0F1F08', ac: '#FFF6B8', scene: 'stars',
     lead: '풀 아래', tail: ' 샘물같이', orig: '웃음 짓는',
@@ -414,7 +463,7 @@ const PANS = [
     ],
   },
   {
-    id: 'eomma', note: '민요조 · 강변은 걱정 없는 삶의 이상향', kind: 'beat', title: '엄마야 누나야', author: '김소월',
+    id: 'eomma', kind: 'beat', title: '엄마야 누나야', author: '김소월',
     src: '대조 필요', font: 'serif', fw: 600,
     bg: '#E2A93B', fg: '#33200A', ac: '#FFFFFF',
     pages: [
@@ -423,7 +472,7 @@ const PANS = [
     ],
   },
   {
-    id: 'dongjit', note: '평시조 · 시간을 베어 내고 펼치는 기발한 발상', kind: 'next', title: '동짓달 기나긴 밤을', author: '황진이',
+    id: 'dongjit', kind: 'next', title: '동짓달 기나긴 밤을', author: '황진이',
     src: '대조 필요 (현대어 표기)', font: 'serif', fw: 600,
     bg: '#3A1D4D', fg: '#F6ECFF', ac: '#FFC857', scene: 'stars',
     lead: '동짓달 기나긴 밤을 한 허리를 베어 내어 춘풍 이불 아래',
@@ -434,7 +483,7 @@ const PANS = [
     ],
   },
   {
-    id: 'hyangsu', note: '후렴 ‘그곳이 차마 꿈엔들 잊힐리야’ · 고향의 감각적 심상', kind: 'beat', title: '향수', author: '정지용',
+    id: 'hyangsu', kind: 'beat', title: '향수', author: '정지용',
     src: '대조 필요', font: 'serif', fw: 600,
     bg: '#B8743A', fg: '#FFF4E4', ac: '#2B1406',
     pages: [
@@ -443,7 +492,7 @@ const PANS = [
     ],
   },
   {
-    id: 'cheomji', note: '‘운수 좋은 날’이라는 제목 자체가 반어 · 아내의 죽음을 앞둔 하루', kind: 'reply', title: '운수 좋은 날', author: '현진건',
+    id: 'cheomji', kind: 'reply', title: '운수 좋은 날', author: '현진건',
     src: '대조 필요', font: 'sans', fw: 800,
     bg: '#3B3F46', fg: '#F1F2F4', ac: '#E9B44C',
     npc: '아내', me: '김 첨지', tones: ['능청', '버럭', '다정'], voice: 420,
@@ -478,7 +527,7 @@ const PANS = [
     ],
   },
   {
-    id: 'cheongpodo', note: '청포도는 기다리는 손님(광복)을 맞을 풍요 · 색채 대비', kind: 'next', title: '청포도', author: '이육사',
+    id: 'cheongpodo', kind: 'next', title: '청포도', author: '이육사',
     src: '대조 필요', font: 'serif', fw: 600,
     bg: '#2E6B4F', fg: '#F2FFF6', ac: '#C9F27A', rain: '#C9F27A', scene: 'rain',
     lead: '내 고장 칠월은 청포도가', tail: ' 시절', orig: '익어 가는',
@@ -488,7 +537,31 @@ const PANS = [
     ],
   },
   {
-    id: 'nim', note: '이별을 받아들이지 않는 역설 · 산문시', kind: 'beat', title: '님의 침묵', author: '한용운',
+    id: 'nim2', kind: 'heart', title: '님의 침묵', author: '한용운', who: '나',
+    src: '대조 필요', font: 'serif', fw: 700, bg: '#18342A', fg: '#F3EFE0', ac: '#F0703A',
+    said: '아아 님은 갔지마는\n나는 님을 보내지 아니하였습니다.', real: 0,
+    feels: [['믿음', 'warm'], ['체념', 'flat'], ['원망', 'hot'], ['참는 슬픔', 'tremble']],
+  },
+  {
+    id: 'nimkiss', kind: 'next', title: '님의 침묵', author: '한용운',
+    src: '대조 필요', font: 'serif', fw: 600, bg: '#21303F', fg: '#F3EFE0', ac: '#FF9E6B', scene: 'stars',
+    lead: '날카로운 첫 키스의 추억은 나의 운명의', tail: '을 돌려놓고, 뒷걸음쳐서 사라졌습니다.', orig: '지침', cmpFrom: '날카로운',
+    opts: [{ w: '지침', mode: 'brush' }, { w: '바늘', mode: 'tickle' }, { w: '방향', mode: 'sway' }, { w: '나침반', mode: 'fly' }],
+  },
+  {
+    id: 'bombom2', kind: 'heart', title: '봄봄', author: '김유정', who: '장인님',
+    src: 'ask/works.js bombom bo01', font: 'sans', fw: 900, bg: '#0E5B2A', fg: '#FFFFFF', ac: '#FFE14A',
+    said: '이 자식아! 성례구 뭐구 미처 자라야지!', real: 0,
+    feels: [['핑계', 'tease'], ['걱정', 'warm'], ['분노', 'hot'], ['미안함', 'flat']],
+  },
+  {
+    id: 'seosi2', kind: 'heart', title: '서시', author: '윤동주', who: '나',
+    src: '대조 필요', font: 'serif', fw: 700, bg: '#0D1F73', fg: '#FFFFFF', ac: '#FFE45C',
+    said: '죽는 날까지 하늘을 우러러\n한 점 부끄럼이 없기를,', real: 0,
+    feels: [['다짐', 'proud'], ['두려움', 'tremble'], ['자랑', 'light'], ['후회', 'flat']],
+  },
+  {
+    id: 'nim', kind: 'beat', title: '님의 침묵', author: '한용운',
     src: '대조 필요', font: 'serif', fw: 600,
     bg: '#2C4A3B', fg: '#F3EFE0', ac: '#F0703A',
     pages: [
@@ -498,9 +571,7 @@ const PANS = [
   },
 ];
 const KIND = {
-  beat: { name: '박자 타기', hint: '북소리에 맞춰 화면을 두드리세요.', desc: '북 장단에 맞춰 시를 한 낱말씩 두드린다' },
-  next: { name: '다음 말', hint: '빈칸에 넣을 말을 고르세요.', desc: '빈칸에 말을 골라 넣어 장면을 바꾼다' },
-  reply: { name: '받아치기', hint: '어떤 투로 받아칠지 고르세요.', desc: '소설 속 인물의 말을 내 투로 받아친다' },
+  beat: { name: '박자 타기' }, next: { name: '다음 말' }, heart: { name: '마음' }, reply: { name: '받아치기' },
 };
 const FF = { sans: 'Noto Sans KR', serif: 'Hahmlet', brush: 'Nanum Brush Script' };
 </script>
@@ -658,7 +729,7 @@ function showPic(url, cv, c) {
   const ov = h('div', 'pic'); ov.dataset.nograb = '1';
   const x = h('button', 'x'); x.setAttribute('aria-label', '닫기'); x.innerHTML = '<svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4"><path d="M4 4l16 16M20 4L4 20"/></svg>';
   const img = new Image(); img.src = url; img.alt = `「${c.title}」 구절 카드`;
-  const tip = h('div', 'tip', '저장 단추를 누르거나 그림을 길게 누르세요.');
+  const tip = h('div', 'tip', '');
   const dl = h('a', 'btn fill', '저장'); dl.href = url; dl.download = `국어하니-${c.title}.png`; dl.style.setProperty('--fg', '#fff'); dl.style.setProperty('--bg', '#0c0c0c'); dl.style.textDecoration = 'none';
   const row = h('div'); row.style.display = 'flex'; row.style.gap = '8px'; row.appendChild(dl);
   ov.append(x, img, tip, row);
@@ -684,8 +755,8 @@ document.querySelectorAll('[data-close]').forEach(b => { b.onclick = closeOv; })
 function openBox() {
   const list = $('#boxList'); list.innerHTML = '';
   const a = Store.all();
-  $('#boxN').textContent = a.length ? a.length + '장' : '';
-  if (!a.length) list.appendChild(h('div', 'none', '아직 담은 카드가 없어요.\n판을 끝내고 ‘담기’를 누르면 여기에 모입니다.')).style.whiteSpace = 'pre-line';
+  $('#boxN').textContent = a.length ? String(a.length) : '';
+  if (!a.length) list.appendChild(h('div', 'none', '비어 있음'));
   for (const c of a) {
     const el = h('div', 'card f-' + (FF[c.font] ? c.font : 'sans'));
     el.style.setProperty('--bg', c.bg); el.style.setProperty('--fg', c.fg); el.style.setProperty('--fw', c.fw || 700);
@@ -693,10 +764,10 @@ function openBox() {
     const row = h('div', 'row'); row.appendChild(h('span', '', `「${c.title}」 ${c.author}`));
     const del = h('button', 'btn', '지우기'); let armed = 0;
     del.onclick = () => {
-      if (!armed) { armed = setTimeout(() => { armed = 0; del.textContent = '지우기'; }, 2600); del.textContent = '정말 지울까요?'; return; }
+      if (!armed) { armed = setTimeout(() => { armed = 0; del.textContent = '지우기'; }, 2600); del.textContent = '지우기?'; return; }
       clearTimeout(armed); Store.remove(c); cardCount(); openBoxKeep();
     };
-    const b = h('button', 'btn fill', '그림으로'); b.onclick = () => cardImage(c);
+    const b = h('button', 'btn fill', '그림'); b.onclick = () => cardImage(c);
     row.append(del, b); el.appendChild(row); list.appendChild(el);
   }
   if ($('#box').hidden) openOv($('#box'));
@@ -705,12 +776,12 @@ function openBoxKeep() { const y = $('#box').scrollTop; openBox(); $('#box').scr
 function openToc() {
   const list = $('#tocList'); list.innerHTML = '';
   const d = Done.all();
-  $('#tocN').textContent = `${PLAYS}판 가운데 ${Done.count()}판 해 봄`;
+  $('#tocN').textContent = `${Done.count()} / ${PLAYS}`;
   PANS.forEach((P, n) => {
     const r = h('button', 'trow' + (d.includes(P.id) ? ' done' : '') + (n === Deck.i ? ' cur' : ''));
     const sw = h('span', 'sw', n ? String(n).padStart(2, '0') : '表'); sw.style.background = P.bg; sw.style.color = P.fg;
-    const tt = h('span', 'tt', P.title); tt.appendChild(h('small', '', n ? P.author : '국어하니 넘겨 보는 문학'));
-    r.append(sw, tt, h('span', 'st', n ? (d.includes(P.id) ? '해 봄 · ' : '') + KIND[P.kind].name : '처음'));
+    const tt = h('span', 'tt', n ? P.title : '국어하니'); if (n) tt.appendChild(h('small', '', P.author));
+    r.append(sw, tt, h('span', 'st', d.includes(P.id) ? '✓' : ''));
     r.onclick = () => { closeOv(); Deck.jump(n); };
     list.appendChild(r);
   });
@@ -743,11 +814,7 @@ const Deck = {
     document.querySelector('meta[name=theme-color]').content = P.bg;
     Rail.mark();
     try { history.replaceState(null, '', n ? '#' + P.id : location.pathname + location.search); } catch (e) {}
-    let hint = null;
-    if (P.kind !== 'cover') {
-      const tag = h('div', 'tag'); tag.append(h('b', '', String(n).padStart(2, '0')), h('span', '', KIND[P.kind].name));
-      hint = h('div', 'hint', KIND[P.kind].hint); el.append(tag, hint);
-    }
+    const hint = null;
     try { this.eng = ENG[P.kind](el, P, mkApi(el, P, hint)); } catch (e) { this.eng = null; (window.__err = window.__err || []).push(String(e.stack || e)); }
     // 앞뒤 판 글꼴은 미리 받아 둔다
     loadFonts(PANS[(n + 1) % PANS.length]); loadFonts(PANS[(n - 1 + PANS.length) % PANS.length]);
@@ -776,13 +843,12 @@ function mkApi(el, P, hint) {
       const end = h('div', 'end');
       end.appendChild(h('div', 'src', P.kind === 'reply' ? '' : `「${P.title}」 ${P.author}`));
       if (score) end.appendChild(h('div', 'score', score));
-      if (P.note) end.appendChild(h('div', 'note', P.note));
       const bs = h('div', 'btns');
       const keep = h('button', 'btn fill', '담기'), again = h('button', 'btn', '다시'), nextb = h('button', 'btn nextb', '다음');
       keep.onclick = () => {
         if (keep.classList.contains('done')) return;
         const c = Object.assign({ pan: P.id, title: P.title, author: P.author, bg: P.bg, fg: P.fg, font: P.font, fw: P.fw, at: Date.now() }, typeof card === 'function' ? card() : card);
-        const fresh = Store.add(c); keep.classList.add('done'); keep.textContent = fresh ? '담았어요' : '이미 담음'; cardCount();
+        const fresh = Store.add(c); keep.classList.add('done'); keep.textContent = '담음'; cardCount();
         if (fresh) { flyToBox(keep, P.fg); Snd.pop(780, 0.3); vib(12); }
       };
       again.onclick = () => Deck.restart();
@@ -876,35 +942,16 @@ function engCover(root, P) {
   const t2 = h('div', 'cells t2'); [...'넘겨 보는 문학'].forEach(c => t2.appendChild(h('i', '', c === ' ' ? '' : c)));
   t1.setAttribute('aria-hidden', 'true'); t2.setAttribute('aria-hidden', 'true');
   head.append(t1, t2);
-  const lede = h('p', 'lede', '시와 소설의 한 구절을 손으로 읽습니다. 두드리고, 골라 넣고, 받아치세요.');
-  const kinds = h('ul', 'kinds');
-  for (const k of ['beat', 'next', 'reply']) {
-    const li = h('li'), b = h('button'); b.append(h('b', '', KIND[k].name), h('span', '', KIND[k].desc), h('em', '', PANS.filter(p => p.kind === k).length + '판 ›'));
-    b.onclick = () => { const d = Done.all(); let n = PANS.findIndex(p => p.kind === k && !d.includes(p.id)); if (n < 0) n = PANS.findIndex(p => p.kind === k); Deck.jump(n); };
-    li.appendChild(b); kinds.appendChild(li);
-  }
-  // 오늘의 구절: 날마다 다른 박자 타기 판의 첫 대목
-  const beats = PANS.filter(p => p.kind === 'beat'), day = Math.floor((Date.now() - new Date().getTimezoneOffset() * 6e4) / 864e5);
-  const qp = beats[day % beats.length], quote = h('figure', 'quote');
-  quote.append(h('small', '', '오늘의 구절'), h('p', '', qp.pages[0].lines.map(l => l.replace(/\|\w+/g, '')).join('\n')), h('cite', '', `「${qp.title}」 ${qp.author} · 두드려 보기 ›`));
-  quote.style.cursor = 'pointer'; quote.onclick = () => Deck.jump(PANS.indexOf(qp));
-  const dn = Done.count(), cards = Store.all().length;
-  const stat = h('div', 'stat', `${PLAYS}판 가운데 ${dn}판 해 봄 · 모은 카드 ${cards}장`);
-  const go = h('div', 'go');
-  const d = Done.all();
+  const dn = Done.count(), d = Done.all();
   let target = PANS.findIndex(p => p.kind !== 'cover' && !d.includes(p.id)); if (target < 0) target = 1;
-  const start = h('button', 'btn fill', dn === 0 ? '시작' : dn >= PLAYS ? '처음부터 다시' : '이어서 하기');
-  start.onclick = () => Deck.jump(target);
-  const toc = h('button', 'btn', '목차'); toc.onclick = openToc;
-  const share = h('button', 'btn', '공유');
-  share.onclick = async () => {
-    const url = location.href.split('#')[0];
-    try { if (navigator.share) { await navigator.share({ title: document.title, text: '폰에서 넘기며 손으로 즐기는 한국 문학', url }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
-    try { await navigator.clipboard.writeText(url); share.textContent = '링크 복사됨'; } catch (e) { share.textContent = url; }
-    setTimeout(() => { share.textContent = '공유'; }, 2200);
-  };
-  go.append(start, toc, share, h('span', 'tip', '위로 넘겨도 됩니다'));
-  inn.append(head, lede, quote, kinds, stat, go);
+  const go = h('div', 'go');
+  const startB = h('button', 'btn fill big', dn === 0 ? '시작' : dn >= PLAYS ? '처음부터' : '이어 하기');
+  startB.onclick = () => Deck.jump(target);
+  const toc = h('button', 'btn big', '목차'); toc.onclick = openToc;
+  go.append(startB, toc);
+  const dots = h('div', 'dots'); dots.setAttribute('aria-label', `${dn} / ${PLAYS}`);
+  PANS.forEach(p => { if (p.kind === 'cover') return; const i = h('i'); const lt = parseInt(p.bg.slice(1), 16), lum = ((lt >> 16) * 299 + ((lt >> 8) & 255) * 587 + (lt & 255) * 114) / 1000, col = lum > 200 ? p.fg : p.bg; i.style.background = d.includes(p.id) ? col : 'transparent'; i.style.borderColor = col; dots.appendChild(i); });
+  inn.append(head, dots, go);
   const pk = h('div', 'peek'); pk.style.background = PANS[1].bg; root.appendChild(pk);
   return { destroy() {} };
 }
@@ -1032,7 +1079,7 @@ function engBeat(root, P, api) {
         stamp(words[wi++], r.on, r.rot, r.dy, r.fx);
       }, acc * 1000, T);
     });
-    later(() => { if (dead) return; replaying = false; jd.classList.add('off'); const hits = rec.filter(r => r.on).length; api.finish({ text: P.pages.map(pg => pg.lines.map(l => l.replace(/\|\w+/g, '')).join('\n')).join('\n\n') }, `장단에 맞춘 낱말 ${hits} / ${rec.length}` + (hits === rec.length ? ' · 한 박도 놓치지 않았어요' : hits >= rec.length * 0.7 ? ' · 잘 탔어요' : '')); }, (acc + 1.1) * 1000, T);
+    later(() => { if (dead) return; replaying = false; jd.classList.add('off'); const hits = rec.filter(r => r.on).length; api.finish({ text: P.pages.map(pg => pg.lines.map(l => l.replace(/\|\w+/g, '')).join('\n')).join('\n\n') }, (hits === rec.length ? '★ ' : '') + hits + ' / ' + rec.length); }, (acc + 1.1) * 1000, T);
   }
   el.addEventListener('pointerdown', e => { if (e.target.closest('button')) return; if (e.button > 0) return; tap(); });
   return {
@@ -1281,7 +1328,7 @@ function engNext(root, P, api) {
     const from = P.cmpFrom ? P.lead.indexOf(P.cmpFrom) : 0;
     const pre = (from > 0 ? '…' : '') + P.lead.slice(from) + ' ';
     const line = h('div'); line.append(pre); const b = h('b', '', P.orig); line.append(b, P.tail);
-    cmp.append(line, h('span', 'by', (cur === P.orig ? '원문과 같은 말을 골랐어요 · ' : '원문은 이렇게 썼어요 · ') + P.author));
+    cmp.append(line, h('span', 'by', (cur === P.orig ? '● ' : '') + P.author));
     if (cur === P.orig && Snd.ok) Snd.chime(1568, 0.14);
     later(() => cmp.classList.add('on'), 700, T);
   }
@@ -1415,7 +1462,53 @@ function engReply(root, P, api) {
   };
 }
 
-const ENG = { cover: engCover, beat: engBeat, next: engNext, reply: engReply };
+/* ───────── 엔진 4: 마음 ───────── */
+function engHeart(root, P, api) {
+  const T = []; let dead = false, first = true;
+  const el = h('div', 'ht'); root.appendChild(el);
+  el.appendChild(h('div'));
+  const box = h('div', 'hline'), who = h('div', 'who', P.who), hl = h('div', 'hl');
+  box.append(who, hl); el.appendChild(box);
+  let k = 0;
+  P.said.split('\n').forEach((line, li) => {
+    if (li) hl.appendChild(h('br'));
+    line.split(' ').forEach((w, wi, arr) => {
+      const ws = h('span', 'w');
+      [...w].forEach(ch => { const c = h('span', 'c', ch); c.style.setProperty('--i', k++); ws.appendChild(c); });
+      hl.appendChild(ws); if (wi < arr.length - 1) hl.appendChild(document.createTextNode(' '));
+    });
+  });
+  const feels = h('div', 'feels'); el.appendChild(feels);
+  const size = () => { const r = box.getBoundingClientRect(); fit(hl, r.width, r.height - 40, 22, el.clientWidth > 700 ? 76 : 60); };
+  size();
+  hl.querySelectorAll('.c').forEach((c, i) => c.animate([{ opacity: 0, transform: 'translateY(.4em)' }, { opacity: 1, transform: 'none' }], { duration: 260, delay: 200 + i * 35, fill: 'backwards', easing: 'ease-out' }));
+  const order = P.feels.map((f, i) => i).sort(() => Math.random() - 0.5);
+  const tone = { tremble: [330, 0.5], light: [990, 1], hot: [160, 1.4], flat: [220, 0.7], warm: [523, 0.9], proud: [392, 1.2], tease: [660, 1.1] };
+  order.forEach(i => {
+    const [w, mode] = P.feels[i];
+    const b = h('button', 'feel', w);
+    b.onclick = () => {
+      if (dead) return; api.acted();
+      feels.querySelectorAll('.feel').forEach(x => x.classList.toggle('cur', x === b));
+      hl.className = 'hl m-' + mode;
+      const hit = i === P.real;
+      if (!b.querySelector('.mk')) b.appendChild(h('span', 'mk', hit ? '●' : '·'));
+      if (Snd.ok) {
+        const [f, v] = tone[mode] || [440, 1];
+        if (mode === 'hot') { Snd.thud(0.7); vib(30); } else if (mode === 'tremble') { for (let j = 0; j < 4; j++) Snd.chime(f * (1 - j * 0.06), 0.06, Snd.ctx.currentTime + j * 0.16); }
+        else Snd.chime(f, 0.12 * v);
+        if (hit) [0, 0.12, 0.24].forEach((d, j) => Snd.chime([784, 988, 1175][j], 0.12, Snd.ctx.currentTime + 0.3 + d));
+      }
+      vib(hit ? [10, 40, 10] : 12);
+      if (first) { first = false; later(() => api.finish({ text: P.said.replace(/\n/g, ' ') }), 1500, T); }
+    };
+    feels.appendChild(b);
+    b.animate([{ opacity: 0, transform: 'translateY(20px)' }, { opacity: 1, transform: 'none' }], { duration: 240, delay: 500 + feels.children.length * 60, fill: 'backwards', easing: 'ease-out' });
+  });
+  return { resize() { if (!dead) size(); }, destroy() { dead = true; T.forEach(clearTimeout); } };
+}
+
+const ENG = { cover: engCover, beat: engBeat, next: engNext, reply: engReply, heart: engHeart };
 
 /* 시작 */
 $('#bSnd').onclick = () => { Snd.ensure(); Snd.setOn(!Snd.on); $('#bSnd').classList.toggle('off', !Snd.on); };
