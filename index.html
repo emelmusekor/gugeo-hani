@@ -40,6 +40,13 @@ button:focus-visible{outline:3px solid currentColor;outline-offset:2px}
 .pan{position:absolute;inset:0;background:var(--bg);color:var(--fg);overflow:hidden;font-family:var(--ff);font-weight:var(--fw);will-change:transform;word-break:keep-all}
 .f-sans{--ff:var(--sans)}.f-serif{--ff:var(--serif)}.f-brush{--ff:var(--brush)}
 .w{display:inline-block;white-space:nowrap}
+.art{position:absolute;z-index:0;pointer-events:none;right:-4%;top:calc(var(--st) + 40px);width:min(46vw,300px);opacity:.2;animation:artin .9s cubic-bezier(.2,.8,.2,1) both}
+.art svg{display:block;width:100%;height:auto}
+.art.k-beat{top:auto;bottom:calc(var(--sb) + 130px);right:auto;left:-6%;width:min(56vw,340px);opacity:.14}
+.art.k-heart{opacity:.24}
+@keyframes artin{from{opacity:0;transform:translateY(16px) rotate(-6deg)}}
+.pan>*:not(.art){position:relative}
+.pan>.beat,.pan>.nx,.pan>.rp,.pan>.ht,.pan>.orig-box,.pan>.end,.pan>.peek,.pan>.cv{position:absolute}
 /* 구석 단추 */
 .ui{position:fixed;z-index:40;top:calc(var(--st) + 8px);right:calc(env(safe-area-inset-right,0px) + 8px);display:flex;gap:2px;color:var(--uifg,#fff)}
 .ui button{width:44px;height:44px;border:0;background:transparent;display:grid;place-items:center;position:relative;opacity:.85;padding:0}
@@ -99,8 +106,12 @@ button:focus-visible{outline:3px solid currentColor;outline-offset:2px}
 .cv .stat{font:600 13px/1.4 var(--sans);font-variant-numeric:tabular-nums;background:var(--paper);align-self:flex-start}
 .cv .go{display:flex;gap:8px;align-items:center;margin-top:auto}
 .btn.big{font-size:20px;padding:17px 26px}
-.dots{display:flex;flex-wrap:wrap;gap:6px;margin-top:22px;max-width:330px}
-.dots i{width:16px;height:16px;border:2px solid;background:transparent}
+.dots{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:8px;margin-top:22px}
+.tile{aspect-ratio:1;padding:6px;border:2px solid var(--ink);background:var(--paper);border-radius:0}
+.tile svg{display:block;width:100%;height:100%;opacity:.28}
+.tile.some{border-color:var(--tb)}.tile.some svg{opacity:.75}
+.tile.done{background:var(--tb);border-color:var(--tb)}.tile.done svg{opacity:1}
+.tile:active{transform:scale(.94)}
 .cv .go .tip{margin-left:auto;font:500 13px/1.3 var(--sans);color:var(--ink-soft);background:var(--paper)}
 /* 박자 타기 */
 .beat{position:absolute;inset:0}
@@ -256,13 +267,18 @@ button:focus-visible{outline:3px solid currentColor;outline-offset:2px}
 .grow .tt{flex:1;min-width:0;font:700 17px/1.3 var(--serif)}
 .grow .tt small{display:block;font:500 13px/1.4 var(--sans);opacity:.7}
 .ks{display:flex;gap:6px;flex:none}
+.grow .ic{flex:none;width:44px;height:44px;padding:4px}
+.grow .ic svg{display:block;width:100%;height:100%}
 .kb{min-width:52px;height:44px;padding:0 8px;border:2px solid var(--kb);background:transparent;color:var(--paper);font:800 14px/1 var(--sans);border-radius:0;position:relative}
 .kb.done{background:var(--kb);color:var(--kf)}
 .kb.cur{outline:3px solid var(--line);outline-offset:2px}
 .kb.done::after{content:'';position:absolute;top:3px;right:3px;width:6px;height:6px;background:var(--kf)}
 .trow.cur .tt{text-decoration:underline;text-decoration-color:var(--line);text-decoration-thickness:3px;text-underline-offset:5px}
 .card{background:var(--bg);color:var(--fg);padding:26px 22px 16px;margin:0 0 16px;font-family:var(--ff);font-weight:var(--fw)}
-.card p{margin:0 0 18px;font-size:24px;line-height:1.35;white-space:pre-line;word-break:keep-all}
+.card{position:relative;overflow:hidden}
+.card .cart{position:absolute;right:-14px;top:-10px;width:120px;opacity:.22;pointer-events:none}
+.card .cart svg{display:block;width:100%}
+.card p{position:relative;margin:0 0 18px;font-size:24px;line-height:1.35;white-space:pre-line;word-break:keep-all}
 .card .mind{font:800 15px/1.3 var(--sans);margin:-8px 0 16px;padding-left:10px;border-left:4px solid currentColor}
 .card .row{display:flex;justify-content:space-between;align-items:center;gap:8px;font:500 13px/1.3 var(--sans)}
 .card .row span{flex:1;min-width:0}
@@ -618,6 +634,20 @@ const ORDER = ['cover',
   'memil', 'bombom', 'bombom2',
   'byeolhe', 'moran', 'nalgae', 'jaehwa', 'eomma', 'aleul', 'hyangsu', 'jeoljeong', 'dongjit', 'doldam', 'cheongpodo'];
 PANS.sort((a, b) => (ORDER.indexOf(a.id) + 1 || 999) - (ORDER.indexOf(b.id) + 1 || 999));
+/* 그림: 작품마다 하나. 층 f=글자색 칠, a=강조색 칠, F=글자색 선, A=강조색 선 (100×100) */
+const ART = {"jindallae":[["f","M27.0 29.0a15 15 0 1 0 30 0a15 15 0 1 0 -30 0ZM41.3 39.4a15 15 0 1 0 30 0a15 15 0 1 0 -30 0ZM35.8 56.1a15 15 0 1 0 30 0a15 15 0 1 0 -30 0ZM18.2 56.1a15 15 0 1 0 30 0a15 15 0 1 0 -30 0ZM12.7 39.4a15 15 0 1 0 30 0a15 15 0 1 0 -30 0ZM71.5 66.2a9 9 0 1 0 18 0a9 9 0 1 0 -18 0ZM75.8 75.9a9 9 0 1 0 18 0a9 9 0 1 0 -18 0ZM67.9 83.0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0ZM58.8 77.7a9 9 0 1 0 18 0a9 9 0 1 0 -18 0ZM61.0 67.3a9 9 0 1 0 18 0a9 9 0 1 0 -18 0Z"],["a","M35.0 44.0a7 7 0 1 0 14 0a7 7 0 1 0 -14 0ZM72.0 74.0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0Z"],["A","M42 44l10-14M42 44l-4-17M42 44l14-4"]],"dongbaek":[["f","M86.4 60.5C89.2 64.6 84.2 73.0 75.2 79.4C66.1 85.7 56.5 87.5 53.6 83.5C50.8 79.4 55.8 71.0 64.8 64.6C73.9 58.3 83.5 56.5 86.4 60.5ZM39.9 38.0C37.9 41.3 30.2 40.5 22.5 36.1C14.8 31.6 10.2 25.3 12.1 22.0C14.1 18.7 21.8 19.5 29.5 23.9C37.2 28.4 41.8 34.7 39.9 38.0Z"],["a","M33.0 32.0a15 15 0 1 0 30 0a15 15 0 1 0 -30 0ZM48.2 43.1a15 15 0 1 0 30 0a15 15 0 1 0 -30 0ZM42.4 60.9a15 15 0 1 0 30 0a15 15 0 1 0 -30 0ZM23.6 60.9a15 15 0 1 0 30 0a15 15 0 1 0 -30 0ZM17.8 43.1a15 15 0 1 0 30 0a15 15 0 1 0 -30 0Z"],["f","M40.0 48.0a8 8 0 1 0 16 0a8 8 0 1 0 -16 0Z"]],"seosi":[["a","M64 10Q64 34 88 34Q64 34 64 58Q64 34 40 34Q64 34 64 10ZM28 12Q28 20 36 20Q28 20 28 28Q28 20 20 20Q28 20 28 12Z"],["F","M8 70Q30 58 52 70T96 70M14 84Q36 72 58 84T100 84"]],"unsu":[["f","M14 56H86Q84 86 50 88Q16 86 14 56Z"],["a","M10 54H90V60H10Z"],["A","M36 46Q30 38 36 30T36 14M52 46Q46 38 52 30T52 14M68 46Q62 38 68 30T68 14"],["F","M12 10l-3 8M86 18l-3 8M90 40l-3 8M8 32l-3 8"]],"changnae":[["a","M18 18H82V82H18Z"],["F","M18 18H82V82H18ZM50 18V82M18 50H82M34 18V82M66 18V82M18 34H82M18 66H82"]],"nim":[["a","M0 70L30 34L48 54L66 26L100 70Z"],["F","M50 100Q30 88 50 80T52 66Q60 62 58 58"]],"memil":[["a","M54.0 26.0a16 16 0 1 0 32 0a16 16 0 1 0 -32 0Z"],["f","M0 76Q30 56 60 66T100 62V100H0Z"],["a","M7.8 80.0a2.2 2.2 0 1 0 4.4 0a2.2 2.2 0 1 0 -4.4 0ZM17.8 76.0a2.2 2.2 0 1 0 4.4 0a2.2 2.2 0 1 0 -4.4 0ZM27.8 82.0a2.2 2.2 0 1 0 4.4 0a2.2 2.2 0 1 0 -4.4 0ZM37.8 74.0a2.2 2.2 0 1 0 4.4 0a2.2 2.2 0 1 0 -4.4 0ZM49.8 80.0a2.2 2.2 0 1 0 4.4 0a2.2 2.2 0 1 0 -4.4 0ZM59.8 72.0a2.2 2.2 0 1 0 4.4 0a2.2 2.2 0 1 0 -4.4 0ZM69.8 78.0a2.2 2.2 0 1 0 4.4 0a2.2 2.2 0 1 0 -4.4 0ZM81.8 70.0a2.2 2.2 0 1 0 4.4 0a2.2 2.2 0 1 0 -4.4 0ZM89.8 76.0a2.2 2.2 0 1 0 4.4 0a2.2 2.2 0 1 0 -4.4 0ZM13.8 90.0a2.2 2.2 0 1 0 4.4 0a2.2 2.2 0 1 0 -4.4 0ZM25.8 92.0a2.2 2.2 0 1 0 4.4 0a2.2 2.2 0 1 0 -4.4 0ZM41.8 88.0a2.2 2.2 0 1 0 4.4 0a2.2 2.2 0 1 0 -4.4 0ZM55.8 92.0a2.2 2.2 0 1 0 4.4 0a2.2 2.2 0 1 0 -4.4 0ZM67.8 88.0a2.2 2.2 0 1 0 4.4 0a2.2 2.2 0 1 0 -4.4 0ZM79.8 90.0a2.2 2.2 0 1 0 4.4 0a2.2 2.2 0 1 0 -4.4 0ZM91.8 88.0a2.2 2.2 0 1 0 4.4 0a2.2 2.2 0 1 0 -4.4 0Z"]],"bombom":[["F","M30 10V92M30 20H40M30 34H38M30 48H40M30 62H38M30 76H40"],["a","M54.0 58.0a8 8 0 1 0 16 0a8 8 0 1 0 -16 0ZM52 70H72L76 94H48Z"],["f","M78.0 30.0a6 6 0 1 0 12 0a6 6 0 1 0 -12 0ZM76 40H92L95 94H73Z"]],"byeolhe":[["a","M30 14Q30 30 46 30Q30 30 30 46Q30 30 14 30Q30 30 30 14ZM70 12Q70 22 80 22Q70 22 70 32Q70 22 60 22Q70 22 70 12ZM60 42Q60 62 80 62Q60 62 60 82Q60 62 40 62Q60 62 60 42ZM22 67Q22 74 29 74Q22 74 22 81Q22 74 15 74Q22 74 22 67ZM88 76Q88 82 94 82Q88 82 88 88Q88 82 82 82Q88 82 88 76Z"]],"moran":[["a","M32.0 32.0a18 18 0 1 0 36 0a18 18 0 1 0 -36 0ZM47.6 41.0a18 18 0 1 0 36 0a18 18 0 1 0 -36 0ZM47.6 59.0a18 18 0 1 0 36 0a18 18 0 1 0 -36 0ZM32.0 68.0a18 18 0 1 0 36 0a18 18 0 1 0 -36 0ZM16.4 59.0a18 18 0 1 0 36 0a18 18 0 1 0 -36 0ZM16.4 41.0a18 18 0 1 0 36 0a18 18 0 1 0 -36 0Z"],["f","M45.3 42.7a10 10 0 1 0 20 0a10 10 0 1 0 -20 0ZM48.6 52.8a10 10 0 1 0 20 0a10 10 0 1 0 -20 0ZM40.0 59.0a10 10 0 1 0 20 0a10 10 0 1 0 -20 0ZM31.4 52.8a10 10 0 1 0 20 0a10 10 0 1 0 -20 0ZM34.7 42.7a10 10 0 1 0 20 0a10 10 0 1 0 -20 0Z"],["a","M45.0 50.0a5 5 0 1 0 10 0a5 5 0 1 0 -10 0Z"]],"nalgae":[["f","M51.3 54.9C49.4 57.6 38.3 53.2 26.6 44.9C14.8 36.7 6.8 27.8 8.7 25.1C10.6 22.4 21.7 26.8 33.4 35.1C45.2 43.3 53.2 52.2 51.3 54.9ZM50.8 61.4C50.0 64.0 39.1 62.9 26.5 58.8C13.8 54.7 4.3 49.2 5.2 46.6C6.0 44.0 16.9 45.1 29.5 49.2C42.2 53.3 51.7 58.8 50.8 61.4ZM49.9 67.6C49.7 69.8 41.6 70.9 31.7 70.0C21.7 69.1 13.9 66.6 14.1 64.4C14.3 62.2 22.4 61.1 32.3 62.0C42.3 62.9 50.1 65.4 49.9 67.6ZM91.3 25.1C93.2 27.8 85.2 36.7 73.4 44.9C61.7 53.2 50.6 57.6 48.7 54.9C46.8 52.2 54.8 43.3 66.6 35.1C78.3 26.8 89.4 22.4 91.3 25.1ZM94.8 46.6C95.7 49.2 86.2 54.7 73.5 58.8C60.9 62.9 50.0 64.0 49.2 61.4C48.3 58.8 57.8 53.3 70.5 49.2C83.1 45.1 94.0 44.0 94.8 46.6ZM85.9 64.4C86.1 66.6 78.3 69.1 68.3 70.0C58.4 70.9 50.3 69.8 50.1 67.6C49.9 65.4 57.7 62.9 67.7 62.0C77.6 61.1 85.7 62.2 85.9 64.4Z"],["a","M43.0 66.0a7 7 0 1 0 14 0a7 7 0 1 0 -14 0Z"]],"jaehwa":[["F","M86.0 62.0C86.0 69.7 69.9 76.0 50.0 76.0C30.1 76.0 14.0 69.7 14.0 62.0C14.0 54.3 30.1 48.0 50.0 48.0C69.9 48.0 86.0 54.3 86.0 62.0Z"],["a","M43.0 60.0a7 7 0 1 0 14 0a7 7 0 1 0 -14 0Z"],["f","M14 62V84Q50 104 86 84V62Q50 82 14 62Z"]],"eomma":[["F","M0 60Q15 52 30 60T60 60T90 60M0 74Q15 66 30 74T60 74T90 74"],["A","M78 56V18M86 56V26M70 56V28"],["a","M8.2 88.0a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0ZM22.2 92.0a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0ZM38.2 86.0a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0ZM54.2 92.0a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0ZM70.2 88.0a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0ZM86.2 92.0a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0Z"]],"aleul":[["a","M50 82C20 74 10 44 26 26C34 18 44 22 50 30C56 22 66 18 74 26C90 44 80 74 50 82Z"],["F","M50 82V30M50 60L32 44M50 60L68 44M50 46L38 34M50 46L62 34"],["F","M20 92Q34 86 50 92"]],"hyangsu":[["A","M0 84Q24 66 44 78T100 60"],["f","M18 50L34 36L50 50V66H18Z"],["a","M14 50Q34 26 54 50Q34 42 14 50Z"]],"jeoljeong":[["F","M10 80A40 40 0 0 1 90 80M22 80A28 28 0 0 1 78 80"],["A","M34 80A16 16 0 0 1 66 80"],["f","M10.2 20.0a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0ZM28.2 12.0a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0ZM48.2 24.0a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0ZM70.2 14.0a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0ZM88.2 26.0a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0ZM18.2 44.0a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0ZM82.2 48.0a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0Z"]],"dongjit":[["a","M62 8A24 24 0 1 0 62 56A30 30 0 0 1 62 8Z"],["F","M50 72a6 6 0 1 1 12 0a12 12 0 1 1-24 0a18 18 0 1 1 36 0"]],"doldam":[["a","M62.0 24.0a12 12 0 1 0 24 0a12 12 0 1 0 -24 0Z"],["A","M74 4V0M94 24H100M88 10L92 6M60 10L56 6"],["f","M6 60h26v14H6zM36 60h26v14H36zM66 60h28v14H66zM6 78h40v14H6zM50 78h44v14H50z"]],"cheongpodo":[["f","M50 8Q58 2 70 10Q60 16 50 8Z"],["F","M50 8V22"],["a","M33.0 30.0a7 7 0 1 0 14 0a7 7 0 1 0 -14 0ZM47.0 30.0a7 7 0 1 0 14 0a7 7 0 1 0 -14 0ZM61.0 30.0a7 7 0 1 0 14 0a7 7 0 1 0 -14 0ZM40.0 42.0a7 7 0 1 0 14 0a7 7 0 1 0 -14 0ZM54.0 42.0a7 7 0 1 0 14 0a7 7 0 1 0 -14 0ZM47.0 54.0a7 7 0 1 0 14 0a7 7 0 1 0 -14 0ZM33.0 54.0a7 7 0 1 0 14 0a7 7 0 1 0 -14 0ZM61.0 54.0a7 7 0 1 0 14 0a7 7 0 1 0 -14 0ZM40.0 66.0a7 7 0 1 0 14 0a7 7 0 1 0 -14 0ZM54.0 66.0a7 7 0 1 0 14 0a7 7 0 1 0 -14 0ZM47.0 78.0a7 7 0 1 0 14 0a7 7 0 1 0 -14 0Z"]]};
+const ARTOF = { jindallae2: 'jindallae', dongbaek2: 'dongbaek', seosi2: 'seosi', unsu2: 'unsu', cheomji: 'unsu', nimkiss: 'nim', nim2: 'nim', bombom2: 'bombom' };
+const artKey = P => ART[P.id] ? P.id : ARTOF[P.id];
+function artSvg(key, fg, ac) {
+  const L = ART[key]; if (!L) return '';
+  return '<svg viewBox="0 0 100 100" aria-hidden="true">' + L.map(([t, d]) => t === 'f' || t === 'a' ? `<path d="${d}" fill="${t === 'f' ? fg : ac}"/>` : `<path d="${d}" fill="none" stroke="${t === 'F' ? fg : ac}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`).join('') + '</svg>';
+}
+function artDraw(g, key, fg, ac, x, y, size) {
+  const L = ART[key]; if (!L) return;
+  g.save(); g.translate(x, y); g.scale(size / 100, size / 100); g.lineWidth = 4; g.lineCap = 'round'; g.lineJoin = 'round';
+  for (const [t, d] of L) { const p = new Path2D(d); if (t === 'f' || t === 'a') { g.fillStyle = t === 'f' ? fg : ac; g.fill(p); } else { g.strokeStyle = t === 'F' ? fg : ac; g.stroke(p); } }
+  g.restore();
+}
 const KIND = {
   beat: { name: '박자 타기', short: '박자' }, next: { name: '다음 말', short: '말' }, heart: { name: '마음', short: '마음' }, reply: { name: '받아치기', short: '대화' },
 };
@@ -758,6 +788,7 @@ async function cardImage(c) {
   const cv = document.createElement('canvas'); cv.width = 1080; cv.height = 1350;
   const g = cv.getContext('2d');
   g.fillStyle = c.bg; g.fillRect(0, 0, 1080, 1350);
+  { const P = PANS.find(q => q.id === c.pan), k = ART[c.pan] ? c.pan : ARTOF[c.pan]; if (k) { g.globalAlpha = 0.22; artDraw(g, k, c.fg, (P && P.ac) || c.fg, 700, -20, 420); g.globalAlpha = 1; } }
   g.fillStyle = c.fg; g.textBaseline = 'alphabetic';
   let size = 112, lines;
   for (; size > 30; size -= 4) {
@@ -810,6 +841,7 @@ function openBox() {
   for (const c of a) {
     const el = h('div', 'card f-' + (FF[c.font] ? c.font : 'sans'));
     el.style.setProperty('--bg', c.bg); el.style.setProperty('--fg', c.fg); el.style.setProperty('--fw', c.fw || 700);
+    const ck = ART[c.pan] ? c.pan : ARTOF[c.pan]; if (ck) { const ci = h('div', 'cart'); ci.innerHTML = artSvg(ck, c.fg, c.fg); el.appendChild(ci); }
     el.appendChild(h('p', '', c.text));
     if (c.mind) el.appendChild(h('div', 'mind', c.mind));
     const row = h('div', 'row'); row.appendChild(h('span', '', `「${c.title}」 ${c.author}`));
@@ -833,7 +865,8 @@ function openToc() {
   const top = h('button', 'trow' + (Deck.i === 0 ? ' cur' : '')); const t0 = h('span', 'sw', '表'); t0.style.background = PANS[0].bg; t0.style.color = PANS[0].fg;
   top.append(t0, h('span', 'tt', '국어하니'), h('span', 'st', '')); top.onclick = () => { closeOv(); Deck.jump(0); }; list.appendChild(top);
   for (const g of groups) {
-    const row = h('div', 'grow'), tt = h('div', 'tt', g.title); tt.appendChild(h('small', '', g.author));
+    const P0 = PANS[g.items[0]], row = h('div', 'grow'), tt = h('div', 'tt', g.title); tt.appendChild(h('small', '', g.author));
+    const ic = h('div', 'ic'); ic.style.background = P0.bg; ic.innerHTML = artSvg(artKey(P0), P0.fg, P0.ac); row.appendChild(ic);
     const ks = h('div', 'ks');
     g.items.forEach(n => {
       const P = PANS[n], b = h('button', 'kb' + (d.includes(P.id) ? ' done' : '') + (n === Deck.i ? ' cur' : ''), KIND[P.kind].short);
@@ -865,6 +898,7 @@ const Deck = {
     const el = h('section', 'pan f-' + P.font);
     for (const k of ['bg', 'fg', 'ac', 'sky', 'skyFg']) if (P[k]) el.style.setProperty('--' + k, P[k]);
     el.style.setProperty('--fw', P.fw || 700); el.style.setProperty('--frame', P.bg);
+    if (P.kind !== 'cover' && artKey(P)) { const ar = h('div', 'art k-' + P.kind); ar.innerHTML = artSvg(artKey(P), P.fg, P.ac); el.appendChild(ar); }
     deck.appendChild(el);
     this.cur = el; this.i = n;
     document.body.style.setProperty('--uifg', P.fg);
@@ -1007,7 +1041,15 @@ function engCover(root, P) {
   const toc = h('button', 'btn big', '목차'); toc.onclick = openToc;
   go.append(startB, toc);
   const dots = h('div', 'dots'); dots.setAttribute('aria-label', `${dn} / ${PLAYS}`);
-  PANS.forEach(p => { if (p.kind === 'cover') return; const i = h('i'); const lt = parseInt(p.bg.slice(1), 16), lum = ((lt >> 16) * 299 + ((lt >> 8) & 255) * 587 + (lt & 255) * 114) / 1000, col = lum > 200 ? p.fg : p.bg; i.style.background = d.includes(p.id) ? col : 'transparent'; i.style.borderColor = col; dots.appendChild(i); });
+  const seen = new Set();
+  PANS.forEach((p, n) => {
+    if (p.kind === 'cover') return; const k = artKey(p); if (!k || seen.has(k)) return; seen.add(k);
+    const mine = PANS.filter(q => artKey(q) === k), all = mine.every(q => d.includes(q.id)), some = mine.some(q => d.includes(q.id));
+    const t = h('button', 'tile' + (all ? ' done' : some ? ' some' : '')); t.setAttribute('aria-label', p.title);
+    t.style.setProperty('--tb', p.bg); t.innerHTML = artSvg(k, all || some ? p.fg : 'var(--ink)', all || some ? p.ac : 'var(--ink)');
+    t.onclick = () => { const nx = mine.find(q => !d.includes(q.id)) || mine[0]; Deck.jump(PANS.indexOf(nx)); };
+    dots.appendChild(t);
+  });
   inn.append(head, dots, go);
   const pk = h('div', 'peek'); pk.style.background = PANS[1].bg; root.appendChild(pk);
   return { destroy() {} };
