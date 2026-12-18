@@ -366,6 +366,8 @@ const PANS = [
     src: 'ask/works.js dongbaek d03', font: 'sans', fw: 900, bg: '#C9300F', fg: '#FFF3D6', ac: '#F3C00C',
     said: '느 집엔 이거 없지?', real: 0,
     feels: [['좋아함', 'warm'], ['자랑', 'proud'], ['놀림', 'tease'], ['불쌍함', 'flat']],
+    then: { who: '나', bg: '#8A5A00', said: '난 감자 안 먹는다. 너나 먹어라.', real: 0,
+      feels: [['자존심', 'proud'], ['미움', 'hot'], ['배부름', 'flat'], ['수줍음', 'warm']] },
   },
   {
     id: 'byeolhe', kind: 'beat', title: '별 헤는 밤', author: '윤동주',
@@ -559,6 +561,32 @@ const PANS = [
     src: '대조 필요', font: 'serif', fw: 700, bg: '#0D1F73', fg: '#FFFFFF', ac: '#FFE45C',
     said: '죽는 날까지 하늘을 우러러\n한 점 부끄럼이 없기를,', real: 0,
     feels: [['다짐', 'proud'], ['두려움', 'tremble'], ['자랑', 'light'], ['후회', 'flat']],
+  },
+  {
+    id: 'aleul', kind: 'next', title: '알 수 없어요', author: '한용운',
+    src: '대조 필요', font: 'serif', fw: 600, bg: '#4A3A1E', fg: '#FBF3E2', ac: '#F2B544', rain: '#E8C27A', scene: 'rain',
+    lead: '바람도 없는 공중에 수직의 파문을 내며 고요히 떨어지는 오동잎은 누구의', tail: '입니까.', orig: '발자취', cmpFrom: '고요히',
+    opts: [{ w: '발자취', mode: 'sneak' }, { w: '손짓', mode: 'mist' }, { w: '눈물', mode: 'drip' }, { w: '편지', mode: 'pour' }],
+  },
+  {
+    id: 'unsu2', kind: 'heart', title: '운수 좋은 날', author: '현진건', who: '아내',
+    src: '대조 필요', font: 'sans', fw: 800, bg: '#2B2F36', fg: '#F1F2F4', ac: '#E9B44C',
+    said: '오늘은 나가지 말아요.\n제발 덕분에 집에 붙어 있어요.', real: 0,
+    feels: [['불안', 'tremble'], ['짜증', 'hot'], ['심심함', 'flat'], ['애교', 'tease']],
+    then: { who: '김 첨지', bg: '#4A3B22', said: '괴상하게도 오늘은!\n운수가 좋더니만……', real: 0,
+      feels: [['서러움', 'tremble'], ['기쁨', 'light'], ['자랑', 'proud'], ['귀찮음', 'flat']] },
+  },
+  {
+    id: 'jaehwa', kind: 'next', title: '자화상', author: '윤동주',
+    src: '대조 필요', font: 'serif', fw: 600, bg: '#0F3B4A', fg: '#EAF8FF', ac: '#9EE7FF', scene: 'stars',
+    lead: '우물 속에는 달이 밝고 구름이 흐르고 하늘이 펼치고', tail: ' 바람이 불고 가을이 있습니다.', orig: '파아란', cmpFrom: '하늘이',
+    opts: [{ w: '파아란', mode: 'sway' }, { w: '차가운', mode: 'brush' }, { w: '세찬', mode: 'fly' }, { w: '달콤한', mode: 'tickle' }],
+  },
+  {
+    id: 'jeoljeong', kind: 'next', title: '절정', author: '이육사',
+    src: '대조 필요', font: 'serif', fw: 800, bg: '#2A2F3A', fg: '#F4F6FA', ac: '#9FB8FF', rain: '#C7D3EA', scene: 'rain',
+    lead: '이러매 눈 감아 생각해 볼밖에 겨울은', tail: ' 무지갠가 보다.', orig: '강철로 된', cmpFrom: '겨울은',
+    opts: [{ w: '강철로 된', mode: 'pour' }, { w: '얼음으로 된', mode: 'drip' }, { w: '눈으로 된', mode: 'mist' }, { w: '종이로 된', mode: 'sneak' }],
   },
   {
     id: 'nim', kind: 'beat', title: '님의 침묵', author: '한용운',
@@ -1462,49 +1490,61 @@ function engReply(root, P, api) {
   };
 }
 
-/* ───────── 엔진 4: 마음 ───────── */
+/* ───────── 엔진 4: 마음 ─────────
+   P.then 이 있으면 같은 장면을 다른 인물의 눈으로 한 번 더 본다 */
 function engHeart(root, P, api) {
-  const T = []; let dead = false, first = true;
+  const T = []; let dead = false;
+  const stages = [P].concat(P.then ? [P.then] : []);
   const el = h('div', 'ht'); root.appendChild(el);
   el.appendChild(h('div'));
-  const box = h('div', 'hline'), who = h('div', 'who', P.who), hl = h('div', 'hl');
-  box.append(who, hl); el.appendChild(box);
-  let k = 0;
-  P.said.split('\n').forEach((line, li) => {
-    if (li) hl.appendChild(h('br'));
-    line.split(' ').forEach((w, wi, arr) => {
-      const ws = h('span', 'w');
-      [...w].forEach(ch => { const c = h('span', 'c', ch); c.style.setProperty('--i', k++); ws.appendChild(c); });
-      hl.appendChild(ws); if (wi < arr.length - 1) hl.appendChild(document.createTextNode(' '));
-    });
-  });
+  const box = h('div', 'hline'); el.appendChild(box);
   const feels = h('div', 'feels'); el.appendChild(feels);
-  const size = () => { const r = box.getBoundingClientRect(); fit(hl, r.width, r.height - 40, 22, el.clientWidth > 700 ? 76 : 60); };
-  size();
-  hl.querySelectorAll('.c').forEach((c, i) => c.animate([{ opacity: 0, transform: 'translateY(.4em)' }, { opacity: 1, transform: 'none' }], { duration: 260, delay: 200 + i * 35, fill: 'backwards', easing: 'ease-out' }));
-  const order = P.feels.map((f, i) => i).sort(() => Math.random() - 0.5);
+  let hl = null, si = 0;
+  const size = () => { if (!hl) return; const r = box.getBoundingClientRect(); fit(hl, r.width, r.height - 40, 22, el.clientWidth > 700 ? 76 : 60); };
   const tone = { tremble: [330, 0.5], light: [990, 1], hot: [160, 1.4], flat: [220, 0.7], warm: [523, 0.9], proud: [392, 1.2], tease: [660, 1.1] };
-  order.forEach(i => {
-    const [w, mode] = P.feels[i];
-    const b = h('button', 'feel', w);
-    b.onclick = () => {
-      if (dead) return; api.acted();
-      feels.querySelectorAll('.feel').forEach(x => x.classList.toggle('cur', x === b));
-      hl.className = 'hl m-' + mode;
-      const hit = i === P.real;
-      if (!b.querySelector('.mk')) b.appendChild(h('span', 'mk', hit ? '●' : '·'));
-      if (Snd.ok) {
-        const [f, v] = tone[mode] || [440, 1];
-        if (mode === 'hot') { Snd.thud(0.7); vib(30); } else if (mode === 'tremble') { for (let j = 0; j < 4; j++) Snd.chime(f * (1 - j * 0.06), 0.06, Snd.ctx.currentTime + j * 0.16); }
-        else Snd.chime(f, 0.12 * v);
-        if (hit) [0, 0.12, 0.24].forEach((d, j) => Snd.chime([784, 988, 1175][j], 0.12, Snd.ctx.currentTime + 0.3 + d));
-      }
-      vib(hit ? [10, 40, 10] : 12);
-      if (first) { first = false; later(() => api.finish({ text: P.said.replace(/\n/g, ' ') }), 1500, T); }
-    };
-    feels.appendChild(b);
-    b.animate([{ opacity: 0, transform: 'translateY(20px)' }, { opacity: 1, transform: 'none' }], { duration: 240, delay: 500 + feels.children.length * 60, fill: 'backwards', easing: 'ease-out' });
-  });
+  function stage(n) {
+    si = n; const S = stages[n];
+    box.innerHTML = ''; feels.innerHTML = '';
+    const who = h('div', 'who', S.who); hl = h('div', 'hl'); box.append(who, hl);
+    let k = 0;
+    S.said.split('\n').forEach((line, li) => {
+      if (li) hl.appendChild(h('br'));
+      line.split(' ').forEach((w, wi, arr) => {
+        const ws = h('span', 'w');
+        [...w].forEach(ch => { const c = h('span', 'c', ch); c.style.setProperty('--i', k++); ws.appendChild(c); });
+        hl.appendChild(ws); if (wi < arr.length - 1) hl.appendChild(document.createTextNode(' '));
+      });
+    });
+    size();
+    if (n && !RM) box.animate([{ transform: 'translateX(60%) rotateY(-50deg)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 420, easing: 'cubic-bezier(.2,.8,.2,1)' });
+    if (n) { if (S.bg) { el.style.background = S.bg; } if (Snd.ok) Snd.whoosh(0.35, 0.5, 300, 1800); }
+    hl.querySelectorAll('.c').forEach((c, i) => c.animate([{ opacity: 0, transform: 'translateY(.4em)' }, { opacity: 1, transform: 'none' }], { duration: 260, delay: 200 + i * 35, fill: 'backwards', easing: 'ease-out' }));
+    let picked = false;
+    S.feels.map((f, i) => i).sort(() => Math.random() - 0.5).forEach(i => {
+      const [w, mode] = S.feels[i];
+      const b = h('button', 'feel', w);
+      b.onclick = () => {
+        if (dead || si !== n) return; api.acted();
+        feels.querySelectorAll('.feel').forEach(x => x.classList.toggle('cur', x === b));
+        hl.className = 'hl m-' + mode;
+        const hit = i === S.real;
+        if (!b.querySelector('.mk')) b.appendChild(h('span', 'mk', hit ? '●' : '·'));
+        if (Snd.ok) {
+          const [f, v] = tone[mode] || [440, 1];
+          if (mode === 'hot') { Snd.thud(0.7); vib(30); } else if (mode === 'tremble') { for (let j = 0; j < 4; j++) Snd.chime(f * (1 - j * 0.06), 0.06, Snd.ctx.currentTime + j * 0.16); }
+          else Snd.chime(f, 0.12 * v);
+          if (hit) [0, 0.12, 0.24].forEach((d, j) => Snd.chime([784, 988, 1175][j], 0.12, Snd.ctx.currentTime + 0.3 + d));
+        }
+        vib(hit ? [10, 40, 10] : 12);
+        if (picked) return; picked = true;
+        if (n + 1 < stages.length) later(() => stage(n + 1), 1700, T);
+        else later(() => api.finish({ text: stages.map(x => (stages.length > 1 ? x.who + ': ' : '') + x.said.replace(/\n/g, ' ')).join('\n\n') }), 1500, T);
+      };
+      feels.appendChild(b);
+      b.animate([{ opacity: 0, transform: 'translateY(20px)' }, { opacity: 1, transform: 'none' }], { duration: 240, delay: 500 + feels.children.length * 60, fill: 'backwards', easing: 'ease-out' });
+    });
+  }
+  stage(0);
   return { resize() { if (!dead) size(); }, destroy() { dead = true; T.forEach(clearTimeout); } };
 }
 
